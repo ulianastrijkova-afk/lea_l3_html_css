@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="author" content="Uliana Yatsenko">
+  <title>PW N4 – Responsive CSS Grid layout</title>
+  <style>
+
+    /* Common styles */
+    html, body {
+      padding: 0;
+      margin: 0;
+    }
+    body {
+      font-family: Arial, Helvetica, sans-serif;
+      font-size: 1rem;
+      background: #999;
+    }
+    header {
+      background: #feb;
+    }
+    article {
+      background: #dd8;
+    }
+    nav {
+      background: #ccf;
+    }
+    aside {
+      background: #ccf;
+    }
+    footer {
+      background: #feb;
+    }
+    h1, h2 {
+      margin: 0;
+      font-size: 1rem;
+      font-weight: normal;
+    }
+    header, article, nav, aside, footer {
+      border-radius: 5px;
+      padding: 5px;
+    }
+
+    /* Desktop layout: 3 columns, 3 rows */
+    @media screen and (min-width: 640px) {
+      body {
+        box-sizing: border-box;
+        width: 100vw;
+        height: 100vh;
+        padding: 10px;
+        display: grid;
+        gap: 10px;
+        grid-template-columns: minmax(150px, 250px) 1fr minmax(150px, 250px);
+        grid-template-rows: minmax(60px, auto) 1fr minmax(60px, auto);
+        grid-template-areas:
+          "header  header  header"
+          "nav     article aside"
+          "footer  footer  footer";
+      }
+      /* placed with grid line numbers */
+      header {
+        grid-column: 1 / 4;
+        grid-row: 1 / 2;
+      }
+      /* placed with template areas */
+      nav {
+        grid-area: nav;
+      }
+      article {
+        grid-area: article;
+      }
+      aside {
+        grid-area: aside;
+      }
+      footer {
+        grid-column: 1 / 4;
+        grid-row: 3 / 4;
+      }
+    }
+
+    /* Mobile layout: 1 column, 5 rows */
+    @media screen and (max-width: 640px) {
+      body {
+        box-sizing: border-box;
+        width: 100vw;
+        height: 100vh;
+        padding: 10px;
+        display: grid;
+        gap: 10px;
+        grid-template-rows:
+          repeat(2, minmax(50px, auto))
+          minmax(100px, 1fr)
+          repeat(2, minmax(50px, auto));
+      }
+      header {
+        order: 1;
+      }
+      nav {
+        order: 2;
+      }
+      article {
+        order: 3;
+      }
+      aside {
+        order: 4;
+      }
+      footer {
+        order: 5;
+      }
+    }
+
+  </style>
+</head>
+
+<body>
+  <header><h1>Header</h1></header>
+  <article><h2>Article</h2></article>
+  <nav>Navigation</nav>
+  <aside>Aside</aside>
+  <footer>Footer</footer>
+</body>
+</html>
