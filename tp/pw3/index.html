@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="author" content="Uliana Yatsenko">
+  <title>Quiz – HTML and CSS languages</title>
+  <style>
+    body {
+      font-family: Arial, Helvetica, sans-serif;
+      line-height: 1.5;
+      max-width: 50em;
+      margin: 0 auto;
+      padding: 1em;
+      background-color: #f7f7fb;
+      color: #222222;
+    }
+    h1 {
+      color: #2f3e8f;
+    }
+    fieldset {
+      border: 1px solid #b8bde0;
+      border-radius: 6px;
+      margin-bottom: 1.2em;
+      padding: 0.8em 1.2em;
+      background-color: #ffffff;
+    }
+    legend {
+      font-weight: bold;
+      color: #ffffff;
+      background-color: #2f3e8f;
+      padding: 0.2em 0.6em;
+      border-radius: 4px;
+    }
+    label {
+      display: inline-block;
+      margin: 0.3em 0;
+    }
+    input[type="text"],
+    input[type="email"],
+    input[type="date"],
+    select,
+    textarea {
+      font-size: 1em;
+      padding: 0.3em;
+      border: 1px solid #999999;
+      border-radius: 4px;
+    }
+    textarea {
+      width: 100%;
+      font-family: "Courier New", monospace;
+    }
+    input:focus,
+    select:focus,
+    textarea:focus {
+      outline: 2px solid #2f3e8f;
+    }
+    /* invalid e-mail address */
+    input[type="email"]:invalid {
+      border: 2px solid #d62828;
+      background-color: #fde8e8;
+    }
+    input[type="email"]:valid {
+      border: 2px solid #2a9d8f;
+    }
+    .required::after {
+      content: " *";
+      color: #d62828;
+    }
+    button[type="submit"] {
+      font-size: 1.1em;
+      padding: 0.5em 1.5em;
+      color: #ffffff;
+      background-color: #2f3e8f;
+      border: none;
+      border-radius: 4px;
+      cursor: pointer;
+    }
+    button[type="submit"]:hover {
+      background-color: #1b2766;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>Quiz on HTML and CSS languages</h1>
+  <p>This quiz checks what you have learned about the HTML and CSS languages: semantic markup, CSS selectors and layout. Fields marked with <span class="required"></span> are mandatory.</p>
+
+  <form action="result.php" method="post" name="quiz">
+
+    <fieldset>
+      <legend>Student identification</legend>
+      <p>
+        <label for="lastname" class="required">Last name</label><br>
+        <input type="text" id="lastname" name="lastname" placeholder="e.g. Dupont" required>
+      </p>
+      <p>
+        <label for="firstname" class="required">First name</label><br>
+        <input type="text" id="firstname" name="firstname" placeholder="e.g. Marie" required>
+      </p>
+      <p>
+        <label for="email" class="required">E-mail</label><br>
+        <input type="email" id="email" name="email" placeholder="firstname.lastname@etu.unistra.fr" required>
+      </p>
+    </fieldset>
+
+    <fieldset>
+      <legend>Date of the quiz</legend>
+      <p>
+        <label for="quizdate" class="required">On which date are you taking this quiz?</label><br>
+        <input type="date" id="quizdate" name="quizdate" min="2026-09-01" max="2027-06-30" required>
+      </p>
+    </fieldset>
+
+    <fieldset>
+      <legend>Question 1 – single choice</legend>
+      <p class="required">Which HTML element contains the main title of a web page?</p>
+      <p>
+        <input type="radio" id="q1-h1" name="q1" value="h1" required>
+        <label for="q1-h1">&lt;h1&gt;</label><br>
+        <input type="radio" id="q1-title" name="q1" value="title">
+        <label for="q1-title">&lt;title&gt;</label><br>
+        <input type="radio" id="q1-header" name="q1" value="header">
+        <label for="q1-header">&lt;header&gt;</label><br>
+        <input type="radio" id="q1-head" name="q1" value="head">
+        <label for="q1-head">&lt;head&gt;</label>
+      </p>
+    </fieldset>
+
+    <fieldset>
+      <legend>Question 2 – multiple choice</legend>
+      <p>Which of these elements are HTML5 semantic layout elements? (several answers possible)</p>
+      <p>
+        <input type="checkbox" id="q2-header" name="q2[]" value="header">
+        <label for="q2-header">&lt;header&gt;</label><br>
+        <input type="checkbox" id="q2-nav" name="q2[]" value="nav">
+        <label for="q2-nav">&lt;nav&gt;</label><br>
+        <input type="checkbox" id="q2-div" name="q2[]" value="div">
+        <label for="q2-div">&lt;div&gt;</label><br>
+        <input type="checkbox" id="q2-aside" name="q2[]" value="aside">
+        <label for="q2-aside">&lt;aside&gt;</label><br>
+        <input type="checkbox" id="q2-span" name="q2[]" value="span">
+        <label for="q2-span">&lt;span&gt;</label>
+      </p>
+    </fieldset>
+
+    <fieldset>
+      <legend>Question 3 – drop-down list</legend>
+      <p>
+        <label for="q3" class="required">Which CSS selector selects every &lt;p&gt; directly following an &lt;h2&gt;?</label><br>
+        <select id="q3" name="q3" required>
+          <option value="">-- Choose an answer --</option>
+          <optgroup label="Combinators">
+            <option value="h2 p">h2 p</option>
+            <option value="h2 > p">h2 &gt; p</option>
+            <option value="h2 + p">h2 + p</option>
+            <option value="h2 ~ p">h2 ~ p</option>
+          </optgroup>
+          <optgroup label="Other selectors">
+            <option value="h2, p">h2, p</option>
+            <option value="p:first-child">p:first-child</option>
+          </optgroup>
+        </select>
+      </p>
+    </fieldset>
+
+    <fieldset>
+      <legend>Question 4 – write some code</legend>
+      <p>
+        <label for="q4" class="required">Write a CSS rule that makes all links blue and not underlined.</label><br>
+        <textarea id="q4" name="q4" rows="6" cols="50" placeholder="a { ... }" required></textarea>
+      </p>
+    </fieldset>
+
+    <p>
+      <button type="submit">Send my answers</button>
+    </p>
+
+  </form>
+
+</body>
+</html>
